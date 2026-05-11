@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;600;700;900&display=swap');
+@import "katex/dist/katex.min.css";
+@import "tailwindcss";
+
+/* ── Quantum Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --quantum-void: #020408;
+  --quantum-deep: #040d1a;
+  --quantum-dark: #071224;
+  --quantum-navy: #0a1f3d;
+
+  --cyan-glow: #00e5ff;
+  --cyan-mid: #00b8d4;
+  --cyan-dim: #006d8a;
+  --violet-glow: #b84fff;
+  --violet-mid: #8b3dff;
+  --violet-dim: #4a1f8a;
+  --gold-glow: #ffd700;
+  --gold-mid: #ffb300;
+
+  --glass-bg: rgba(0, 229, 255, 0.04);
+  --glass-border: rgba(0, 229, 255, 0.15);
+  --glass-border-strong: rgba(0, 229, 255, 0.35);
+
+  --text-primary: #e8f4ff;
+  --text-secondary: #7ab3cc;
+  --text-muted: #3d6b85;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Orbitron', sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--quantum-void);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ─────────────────────────────────────────────────────────── */
+#cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  background: var(--cyan-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px var(--cyan-glow), 0 0 20px rgba(0,229,255,0.4);
+  transition: transform 0.05s ease;
+}
+
+#cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(0,229,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+}
+
+#cursor-ring.hovering {
+  width: 50px; height: 50px;
+  border-color: var(--violet-glow);
+}
+
+/* ── Glassmorphism ─────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-strong {
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(24px);
+}
+
+/* ── Glowing Text ──────────────────────────────────────────────────────────── */
+.glow-text-cyan {
+  color: var(--cyan-glow);
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.7), 0 0 60px rgba(0, 229, 255, 0.3);
+}
+
+.glow-text-violet {
+  color: var(--violet-glow);
+  text-shadow: 0 0 20px rgba(184, 79, 255, 0.7), 0 0 60px rgba(184, 79, 255, 0.3);
+}
+
+.glow-text-gold {
+  color: var(--gold-glow);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 0 0 60px rgba(255, 215, 0, 0.3);
+}
+
+/* ── Glow Borders ──────────────────────────────────────────────────────────── */
+.glow-border-cyan {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3), inset 0 0 15px rgba(0, 229, 255, 0.05);
+}
+
+.glow-border-violet {
+  box-shadow: 0 0 15px rgba(184, 79, 255, 0.3), inset 0 0 15px rgba(184, 79, 255, 0.05);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn-quantum {
+  position: relative;
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quantum-void);
+  background: linear-gradient(135deg, var(--cyan-glow), var(--violet-glow));
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-quantum::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--violet-glow), var(--cyan-glow));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-quantum:hover::before { opacity: 1; }
+.btn-quantum:hover {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.5), 0 0 60px rgba(184, 79, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline-quantum {
+  padding: 12px 32px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan-glow);
+  background: transparent;
+  border: 1px solid var(--cyan-glow);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-quantum:hover {
+  background: rgba(0, 229, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+/* ── Section Labels ────────────────────────────────────────────────────────── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--cyan-glow);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--cyan-glow);
+}
+
+/* ── Typography ────────────────────────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+.heading-xl {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heading-lg {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--quantum-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cyan-dim), var(--violet-dim));
+  border-radius: 3px;
+}
+
+/* ── Pulse animations ──────────────────────────────────────────────────────── */
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+  50% { box-shadow: 0 0 30px rgba(0,229,255,0.8), 0 0 60px rgba(0,229,255,0.4); }
+}
+
+@keyframes pulse-violet {
+  0%, 100% { box-shadow: 0 0 10px rgba(184,79,255,0.3); }
+  50% { box-shadow: 0 0 30px rgba(184,79,255,0.8), 0 0 60px rgba(184,79,255,0.4); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glitch {
+  0% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); }
+  20% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 0); }
+  40% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
+  60% { clip-path: inset(60% 0 10% 0); transform: translate(2px, 0); }
+  80% { clip-path: inset(50% 0 20% 0); transform: translate(-4px, 0); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(0px, 0); }
+}
+
+@keyframes plasma-burst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes waveform {
+  0% { d: path("M0,20 Q25,5 50,20 Q75,35 100,20"); }
+  50% { d: path("M0,20 Q25,35 50,20 Q75,5 100,20"); }
+  100% { d: path("M0,20 Q25,5 50,20 Q75,35 100,20"); }
+}
+
+@keyframes decohere {
+  0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+  50% { opacity: 0.5; filter: blur(4px); transform: scale(1.05); }
+  100% { opacity: 0; filter: blur(12px); transform: scale(0.9); }
+}
+
+.animate-pulse-cyan { animation: pulse-cyan 2s ease-in-out infinite; }
+.animate-pulse-violet { animation: pulse-violet 2.5s ease-in-out infinite; }
+.animate-float { animation: float-y 4s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+/* ── KaTeX overrides ───────────────────────────────────────────────────────── */
+.katex { color: var(--text-primary); font-size: 1.1em; }
+.katex-display { margin: 1.2rem 0; }
+
+/* ── Circuit wire animation ────────────────────────────────────────────────── */
+@keyframes flow-right {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.wire-flow {
+  stroke-dasharray: 8 4;
+  animation: flow-right 1.5s linear infinite;
+}
+
+/* ── Progress quantum bar ──────────────────────────────────────────────────── */
+.quantum-progress-track {
+  position: relative;
+  height: 3px;
+  background: rgba(0,229,255,0.1);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.quantum-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet-glow), var(--cyan-glow));
+  border-radius: 2px;
+  position: relative;
+  transition: width 0.6s ease;
+}
+
+.quantum-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  background: var(--cyan-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+/* ── Loading quantum decoherence ───────────────────────────────────────────── */
+.loading-decohere {
+  animation: decohere 1.5s ease-in-out infinite alternate;
+}
+
+/* ── Verdict display ───────────────────────────────────────────────────────── */
+.verdict-constant {
+  background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(0,229,255,0.05));
+  border: 1px solid var(--cyan-glow);
+  color: var(--cyan-glow);
+}
+
+.verdict-balanced {
+  background: linear-gradient(135deg, rgba(184,79,255,0.15), rgba(184,79,255,0.05));
+  border: 1px solid var(--violet-glow);
+  color: var(--violet-glow);
+}
